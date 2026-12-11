@@ -4,7 +4,7 @@ To develop a program to obtain bus admittance matrix for the given power
 system network by singular transformation method.
 
 # SOFTWARE REQUIRED:
-MATLAB Software
+MATLAB Software 
 
 # THEORY: 
 Bus admittance matrix is often used in power system studies. In most of the 
