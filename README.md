@@ -38,28 +38,60 @@ of matrix.
 # PROGRAM: 
 Formation of Y-bus using Singular transformation method: 
 ```
-clear; 
-clc; 
-n=input('number of buses'); 
-e=input('number of elements'); 
-a=zeros(e,n); 
-y=zeros(e,e); 
-for i=1:e 
-y(i,i)=input('element value'); 
-c=input(' checking whether Z or Y 1 for Z 2 for Y'); 
-if c==1 
-y(i,i)=1/y(i,i); 
-end 
-end 
-for i=1:e 
-s=input('starting bus'); 
-b=input('ending bus'); 
-a(i,s)=1; 
-a(i,b)=-1; 
-end 
-y 
-a' 
-a'*y*a
+clc;
+clear;
+disp(' --- Y-BUS FORMATION USING SINGULAR TRANSFORMATION METHOD --- ');
+
+% Step 1: Input data
+
+nbus = input('Enter number of buses: ');
+nbranch = input('Enter number of branches (lines): ');
+% Step 2: Initialize matrices
+
+Z= zeros(nbranch,1); % Line impedances
+Y = zeros(nbranch,1); % Line admittances
+A = zeros(nbus, nbranch); % Bus incidence matrix
+
+% Step 3: Input line data
+
+for k = 1:nbranch
+
+fprintf('\n --- Branch %d --- \n', k);
+fb = input('From bus:');
+tb = input('To bus: ');
+Z(k) = input('Enter line impedance (Z):');
+Y(k)=1/ Z(k); % Convert to admittance
+% Step 4: Form incidence matrix A
+A(fb,k)=1;
+
+A(tb,k) =- 1;
+
+end
+
+% Step 5: Form branch admittance matrix
+Ybranch = diag(Y);
+% Step 6: Eliminate reference bus
+
+Ared = A(2:nbus, :); % Remove row for reference bus
+
+% Step 7: Form Y-bus using singular transformation
+Ybus = Ared * Ybranch * Ared.';% Step 8: Display results
+
+disp('----------------------');
+disp('Bus Incidence Matrix [A]:');
+disp(A);
+
+disp('Branch Admittance Matrix [Ybranch]:');
+disp(Ybranch);
+disp('Reduced Incidence Matrix [Ared]:');
+disp(Ared);
+disp('------------------');
+disp('Y-Bus Matrix (in per unit):');
+disp(Ybus);
+disp('-----------------------------');
 ```
 # OUTPUT:
+<img width="1157" height="737" alt="image" src="https://github.com/user-attachments/assets/f9458af9-a09e-4a1c-81c4-9095076c4800" />
+
 # RESULT:
+Thus, the MATLAB program for the formation of the bus admittance matrix (Y-bus) using the singular transformation method was successfully developed and executed, and the resultant Y-bus matrix was obtained using the relation
